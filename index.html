@@ -148,7 +148,12 @@
     .apply-grid,.offices{grid-template-columns:1fr}
   }
   @media(max-width:520px){.stats,.steps{grid-template-columns:1fr}}
-</style>
+
+    .news-card{background:#fff;border-radius:16px;padding:26px 24px;box-shadow:0 4px 16px rgba(0,0,0,.08);border-top:4px solid var(--red);position:relative}
+    .news-date{display:inline-block;background:var(--red);color:#fff;font-size:12.5px;padding:5px 13px;border-radius:999px;margin-bottom:14px;letter-spacing:.3px}
+    .news-card h3{font-size:18.5px;margin-bottom:8px;text-align:left}
+    .news-card p{font-size:14.5px;color:var(--muted);line-height:1.55}
+  </style>
 </head>
 <body id="top">
 
@@ -167,6 +172,7 @@
       <a href="#houses">Дома</a>
       <a href="#work">Как мы работаем</a>
       <a href="#reviews">Отзывы</a>
+      <a href="#news">Новости</a>
       <a href="#contacts">Контакты</a>
       <a class="btn" href="#apply" style="padding:8px 20px;font-size:14px">Оставить заявку</a>
     </nav>
@@ -200,7 +206,7 @@
     <div class="stats">
       <div class="stat"><b>14</b><span>домов в управлении</span></div>
       <div class="stat"><b>206 123 м²</b><span>жилой площади</span></div>
-      <div class="stat"><b>1970–2022</b><span>года постройки домов</span></div>
+      <div class="stat"><b>2011–2022</b><span>года постройки домов</span></div>
       <div class="stat"><b>4–17</b><span>этажность домов</span></div>
     </div>
   </div>
@@ -262,12 +268,9 @@
     <div class="stars">★ ★ ★</div>
     <p class="sub" style="color:#ffd9d9">Самая строгая проверка управляющей компании — доверие тех, к кому требования выше всякой критики.</p>
     <div class="steps">
-      <div class="step"><div class="num">🛡️</div><h3>Ведомственные квартиры УФСБ</h3><p>Обслуживание ведомственных квартир УФСБ требует особой дисциплины, аккуратности и полной конфиденциальности. Нам доверяют — и мы это доверие оправдываем.</p></div>
-      <div class="step"><div class="num">🎖️</div><h3>Дома Пограничного управления УФСБ</h3><p>Мы обслуживаем дома Пограничного управления УФСБ: порядок, безопасность и быстрое реагирование — без компромиссов.</p></div>
       <div class="step"><div class="num">💼</div><h3>2 бизнес-объекта</h3><p>Два коммерческих объекта на нашем обслуживании: чистота, инженерия и дисциплина, на которые рассчитывает бизнес.</p></div>
     </div>
-    <p style="text-align:center;font-size:18px;margin-top:26px;color:#ffe9a8">Ведомственные квартиры УФСБ и дома Пограничного управления УФСБ выбрали «Пионер» — <b>и доверяют до сих пор</b>.</p>
-  </div>
+    </div>
 </section>
 
 <section id="council" style="background:#fff">
@@ -314,6 +317,18 @@
       <div class="review"><div class="rr">★★★★★</div><div class="q">«Двор закрытый, камеры в порядке, дети спокойно гуляют. Спасибо за порядок и безопасность!»</div><div class="who">— жительница дома на ул. Козлова, 72 · Новороссийск</div></div>
       <div class="review"><div class="rr">★★★★★</div><div class="q">«Отдельное спасибо за праздники во дворе — дети в восторге, и взрослым было приятно.»</div><div class="who">— житель дома на ул. Советской, 21 · Краснодар</div></div>
       <div class="review"><div class="rr">★★★★★</div><div class="q">«Заявку приняли быстро, сделали как обещали и ещё перезвонили узнать, всё ли в порядке. Вот так и должно работать!»</div><div class="who">— житель дома на ул. Бородинской, 10 · Краснодар</div></div>
+    </div>
+  </div>
+</section>
+
+<section id="news" style="background:#fff">
+  <div class="wrap">
+    <h2>Новости УК</h2>
+    <div class="stars">★ ★ ★</div>
+    <p class="sub">Свежие новости управляющей компании — коротко и по делу.</p>
+    <div class="cards">
+      <div class="news-card"><span class="news-date">2 декабря 2026</span><h3>График работы офисов в новогодние праздники</h3><p>31 декабря офисы работают с 9:00 до 13:00. С 1 по 8 января — дежурный режим: аварийная служба на связи круглосуточно, заявки принимаются онлайн.</p></div>
+      <div class="news-card"><span class="news-date">10 ноября 2026</span><h3>Результаты гидравлических испытаний отопления</h3><p>Испытания тепловых сетей завершены во всех обслуживаемых домах. Нарушений не выявлено — отопительный сезон проходит в штатном режиме.</p></div>
     </div>
   </div>
 </section>
