@@ -149,11 +149,14 @@
   }
   @media(max-width:520px){.stats,.steps{grid-template-columns:1fr}}
 
-    .news-card{background:#fff;border-radius:16px;padding:26px 24px;box-shadow:0 4px 16px rgba(0,0,0,.08);border-top:4px solid var(--red);position:relative}
-    .news-date{display:inline-block;background:var(--red);color:#fff;font-size:12.5px;padding:5px 13px;border-radius:999px;margin-bottom:14px;letter-spacing:.3px}
-    .news-card h3{font-size:18.5px;margin-bottom:8px;text-align:left}
-    .news-card p{font-size:14.5px;color:var(--muted);line-height:1.55}
-  </style>
+    /* Новости УК */
+    .news-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:10px}
+    .news-card{background:#fff;border-radius:16px;padding:22px 20px;box-shadow:0 4px 16px rgba(0,0,0,.06);text-align:left}
+    .news-card .date{display:inline-block;background:var(--red);color:#fff;font-size:12px;font-weight:700;padding:4px 10px;border-radius:20px;margin-bottom:12px}
+    .news-card h3{font-size:17px;margin:0 0 8px;color:var(--red)}
+    .news-card p{font-size:14px;color:var(--muted);margin:0}
+    @media(max-width:900px){.news-grid{grid-template-columns:1fr}}
+</style>
 </head>
 <body id="top">
 
@@ -171,8 +174,8 @@
       <a href="#services">Услуги</a>
       <a href="#houses">Дома</a>
       <a href="#work">Как мы работаем</a>
-      <a href="#reviews">Отзывы</a>
       <a href="#news">Новости</a>
+      <a href="#reviews">Отзывы</a>
       <a href="#contacts">Контакты</a>
       <a class="btn" href="#apply" style="padding:8px 20px;font-size:14px">Оставить заявку</a>
     </nav>
@@ -321,14 +324,20 @@
   </div>
 </section>
 
-<section id="news" style="background:#fff">
+
+<!-- ================= НОВОСТИ УК =================
+     Чтобы добавить новость: скопируйте блок <div class="news-card">...</div>,
+     вставьте его в начало списка .news-grid и поменяйте дату, заголовок и текст.
+     Самая свежая новость должна стоять первой. -->
+<section id="news" style="background:#faf7f5">
   <div class="wrap">
     <h2>Новости УК</h2>
     <div class="stars">★ ★ ★</div>
-    <p class="sub">Свежие новости управляющей компании — коротко и по делу.</p>
-    <div class="cards">
-      <div class="news-card"><span class="news-date">2 декабря 2026</span><h3>График работы офисов в новогодние праздники</h3><p>31 декабря офисы работают с 9:00 до 13:00. С 1 по 8 января — дежурный режим: аварийная служба на связи круглосуточно, заявки принимаются онлайн.</p></div>
-      <div class="news-card"><span class="news-date">10 ноября 2026</span><h3>Результаты гидравлических испытаний отопления</h3><p>Испытания тепловых сетей завершены во всех обслуживаемых домах. Нарушений не выявлено — отопительный сезон проходит в штатном режиме.</p></div>
+    <p class="sub">Что происходит в наших домах: работы, планы и важные объявления.</p>
+    <div class="news-grid">
+      <div class="news-card"><span class="date">2 декабря 2026</span><h3>График работы офисов в новогодние праздники</h3><p>31 декабря офисы работают до 14:00, 1–8 января — выходные. Дежурный аварийный специалист доступен круглосуточно по номеру 8 (928) 040-40-58.</p></div>
+      <div class="news-card"><span class="date">25 ноября 2026</span><h3>Завершены работы по кровле дома № 14 на ул. Пионерской</h3><p>Проведён ремонт кровли и водосточной системы. Если заметили протечку в верхних этажах — сообщите в диспетчерскую — специалист выедет в день обращения.</p></div>
+      <div class="news-card"><span class="date">10 ноября 2026</span><h3>Гидравлические испытания отопления — результаты</h3><p>Все подключённые дома прошли опрессовку успешно. Замечаний по давлению нет, отопление работает в штатном режиме. Спасибо за терпение во время кратковременных отключений.</p></div>
     </div>
   </div>
 </section>
@@ -350,7 +359,7 @@
           <input type="text" name="company" style="position:absolute;left:-9999px" tabindex="-1" autocomplete="off">
           <button class="btn" type="submit" id="sendbtn">Отправить заявку</button>
           <small style="display:block;margin-top:10px">Нажимая кнопку, вы соглашаетесь с обработкой персональных данных.</small>
-          <div class="ok" id="okmsg">★ Заявка принята! Мы свяжемся с вами в ближайшее время.</div>
+          <div class="ok" id="okmsg">★ Письмо готово! Открылась ваша почта — осталось нажать «Отправить». Если окно не открылось, позвоните нам: 8 (928) 040-40-58.</div>
         </form>
       </div>
       <div class="contact-cards">
@@ -411,56 +420,32 @@
         Офис в Краснодаре · <a href="tel:+79883370320" style="color:#ffd76b">8 (988) 337-03-20</a>
       </div>
     </div>
-    <div class="copy">© 2026 ООО «УК „Пионер“». Все права защищены. ★ ★ ★</div>
-  </div>
-</footer>
-
-
-<script>
-// Отправка заявки: на хостинге — через send.php на uk-pioner@mail.ru,
-// при локальном открытии файла — через почтовую программу посетителя.
-document.getElementById('applyform').addEventListener('submit', async function(e){
+    <div class="copy">© 2026 О<script>
+// Отправка заявки: собираем письмо и открываем почтовую программу посетителя.
+// Письмо отправляет сам посетитель со своей почты — дойдёт всегда, без посредников.
+document.getElementById('applyform').addEventListener('submit', function(e){
   e.preventDefault();
   var f = e.target, btn = document.getElementById('sendbtn');
   var data = {
     name: f.name.value.trim(), phone: f.phone.value.trim(),
     address: f.address.value.trim(), topic: f.topic.value, message: f.message.value.trim()
   };
-  btn.disabled = true; btn.textContent = 'Отправляем…';
-  try {
-    var r = await fetch('send.php', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(data)});
-    if(!r.ok) throw new Error('bad status');
-    showOk();
-  } catch(err) {
-    // PHP недоступен — пробуем бесплатный сервис FormSubmit (работает на любом хостинге)
-    try {
-      var r2 = await fetch('https://formsubmit.co/ajax/uk-pioner@mail.ru', {
-        method: 'POST',
-        headers: {'Content-Type': 'application/json', 'Accept': 'application/json'},
-        body: JSON.stringify({
-          'Имя': data.name, 'Телефон': data.phone, 'Адрес дома': (data.address || '—'),
-          'Тип обращения': data.topic, 'Описание': (data.message || '—'),
-          '_subject': 'Заявка с сайта УК «Пионер»: ' + data.topic, '_captcha': 'false'
-        })
-      });
-      if(!r2.ok) throw new Error('formsubmit');
-      showOk();
-    } catch(err2) {
-      // файл открыт локально — открываем почтовую программу посетителя
-      var body = 'Имя: ' + data.name + '\nТелефон: ' + data.phone +
-                 '\nАдрес дома: ' + (data.address || '—') +
-                 '\nТип обращения: ' + data.topic +
-                 '\n\nОписание:\n' + (data.message || '—');
-      var link = 'mailto:uk-pioner@mail.ru?subject=' +
-        encodeURIComponent('Заявка с сайта: ' + data.topic) +
-        '&body=' + encodeURIComponent(body);
-      window.location.href = link;
-      showOk();
-    }
-  }
-  function showOk(){
+  var body = 'Имя: ' + data.name + '\nТелефон: ' + data.phone +
+             '\nАдрес дома: ' + (data.address || '—') +
+             '\nТип обращения: ' + data.topic +
+             '\n\nОписание:\n' + (data.message || '—');
+  var link = 'mailto:uk-pioner@mail.ru?subject=' +
+    encodeURIComponent('Заявка с сайта УК «Пионер»: ' + data.topic) +
+    '&body=' + encodeURIComponent(body);
+  btn.disabled = true; btn.textContent = 'Открываем почту…';
+  window.location.href = link;
+  setTimeout(function(){
     document.getElementById('okmsg').classList.add('show');
     f.reset(); btn.disabled = false; btn.textContent = 'Отправить заявку';
+  }, 800);
+});
+</script>
+sabled = false; btn.textContent = 'Отправить заявку';
   }
 });
 </script>
